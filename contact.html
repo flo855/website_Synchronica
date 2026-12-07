@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact - Team Synchronica</title>
+    <link rel="stylesheet" href="legal.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -81,7 +82,7 @@
       main {
         width: min(760px, calc(100% - 40px));
         margin: 0 auto;
-        padding: 48px 0;
+        padding: 96px 0 48px;
       }
 
       h1 {
@@ -146,20 +147,31 @@
         position: fixed;
         top: 24px;
         left: 24px;
-        padding: 10px 14px;
-        border: 1px solid #fff;
-        border-radius: 6px;
+        z-index: 10;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
         color: #fff;
+        font-size: 1.75rem;
+        line-height: 1;
         text-decoration: none;
       }
 
       .back:hover,
       .back:focus-visible {
-        background: #fff;
-        color: #000;
+        background: transparent;
+        color: #bbb;
       }
 
       @media (max-width: 560px) {
+        main {
+          padding-top: 96px;
+        }
+
         form {
           grid-template-columns: 1fr;
         }
@@ -179,7 +191,6 @@
         <a href="index.html">Startseite</a>
         <a href="team.html">Team</a>
         <a href="shows.html">Shows</a>
-        <a href="media.html">Media</a>
         <a href="contact.html">Contact</a>
       </nav>
     </details>
@@ -198,12 +209,12 @@
           </select>
         </label>
         <label for="first-name">
-          <span>Name <span class="required-mark" aria-hidden="true">*</span></span>
-          <input id="first-name" name="Name" autocomplete="given-name" required />
+          Vorname
+          <input id="first-name" name="Vorname" autocomplete="given-name" />
         </label>
         <label for="last-name">
-          <span>Nachname <span class="required-mark" aria-hidden="true">*</span></span>
-          <input id="last-name" name="Nachname" autocomplete="family-name" required />
+          Nachname
+          <input id="last-name" name="Nachname" autocomplete="family-name" />
         </label>
         <label for="company">
           Firma
@@ -223,8 +234,14 @@
         </label>
         <button class="full-width" type="submit">Absenden</button>
       </form>
-      <a class="back" href="index.html">Zurück zur Startseite</a>
+      <a class="back" href="index.html" aria-label="Zurück zur Startseite">←</a>
     </main>
+    <footer class="site-footer">
+      <nav aria-label="Rechtliche Hinweise">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
     <script>
       document.getElementById("contact-form").addEventListener("submit", function (event) {
         event.preventDefault();
@@ -239,7 +256,7 @@
         var body = encodeURIComponent(message);
 
         window.location.href =
-          "mailto:synchronica.show@gmail.com?subject=" + subject + "&body=" + body;
+          "mailto:info@synchronica-shows.com?subject=" + subject + "&body=" + body;
       });
     </script>
   </body>

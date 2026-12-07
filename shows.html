@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shows - Team Synchronica</title>
+    <link rel="stylesheet" href="legal.css" />
     <style>
       html,
       body {
@@ -78,25 +79,31 @@
       main {
         width: min(1100px, calc(100% - 40px));
         margin: 0 auto;
-        padding: 60px 0;
+        padding: 96px 0 60px;
       }
 
       .back {
         position: fixed;
         top: 24px;
         left: 24px;
-        z-index: 1;
-        padding: 10px 14px;
-        border: 1px solid #fff;
-        border-radius: 6px;
+        z-index: 10;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
         color: #fff;
+        font-size: 1.75rem;
+        line-height: 1;
         text-decoration: none;
       }
 
       .back:hover,
       .back:focus-visible {
-        background: #fff;
-        color: #000;
+        background: transparent;
+        color: #bbb;
       }
 
       h1 {
@@ -109,6 +116,15 @@
         grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
         gap: 32px;
         align-items: start;
+      }
+
+      .show + .show {
+        margin-top: 72px;
+      }
+
+      .show-title {
+        margin: 0 0 24px;
+        font-size: clamp(2rem, 5vw, 3.5rem);
       }
 
       .video-area {
@@ -150,6 +166,52 @@
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
       }
 
+      .video-placeholder {
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        border: 1px dashed #666;
+        color: #fff;
+        font-size: clamp(1.25rem, 3vw, 2rem);
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .video-consent {
+        display: grid;
+        place-items: center;
+        gap: 12px;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 24px;
+        text-align: center;
+      }
+
+      .video-consent p {
+        max-width: 520px;
+        margin: 0;
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+        line-height: 1.5;
+      }
+
+      .video-consent button {
+        padding: 12px 18px;
+        border: 1px solid #fff;
+        border-radius: 6px;
+        background: #000;
+        color: #fff;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .video-consent button:hover,
+      .video-consent button:focus-visible {
+        background: #fff;
+        color: #000;
+      }
+
       .play-button:hover,
       .play-button:focus-visible {
         background: #fff;
@@ -168,29 +230,9 @@
         line-height: 1.7;
       }
 
-      .recommendation-link {
-        display: block;
-        width: fit-content;
-        max-width: 100%;
-        margin: 44px auto 0;
-        padding: 14px 20px;
-        border: 1px solid #fff;
-        border-radius: 6px;
-        color: #fff;
-        font-weight: 700;
-        text-align: center;
-        text-decoration: none;
-      }
-
-      .recommendation-link:hover,
-      .recommendation-link:focus-visible {
-        background: #fff;
-        color: #000;
-      }
-
       @media (max-width: 760px) {
         main {
-          padding-top: 32px;
+          padding-top: 96px;
         }
 
         .show {
@@ -208,17 +250,16 @@
         <a href="index.html">Startseite</a>
         <a href="team.html">Team</a>
         <a href="shows.html">Shows</a>
-        <a href="media.html">Media</a>
         <a href="contact.html">Contact</a>
       </nav>
     </details>
     <main>
-      <a class="back" href="index.html">Zurück zur Startseite</a>
-      <h1>Squared Lights</h1>
-      <div class="show">
+      <a class="back" href="index.html" aria-label="Zurück zur Startseite">←</a>
+      <h1 id="squared-lights-title">Squared Lights</h1>
+      <section class="show" aria-labelledby="squared-lights-title">
         <div class="video-area" id="video-area">
           <img src="Squared_Lights.jpeg" alt="Squared Lights" />
-          <button class="play-button" id="play-button" type="button" aria-label="Squared Lights Video abspielen">▶</button>
+          <button class="play-button" id="play-button" type="button" aria-label="Zum Laden des Squared Lights Videos">▶</button>
         </div>
         <aside class="stats">
           <h2>Stats</h2>
@@ -228,14 +269,45 @@
             <li>Logopainting verfügbar</li>
           </ul>
         </aside>
-      </div>
-      <a class="recommendation-link" href="show-recommender.html">Welche Show passt zu meinem Event?</a>
+      </section>
+
+      <section class="show" aria-labelledby="duo-show-title">
+        <div>
+          <h2 class="show-title" id="duo-show-title">Dual Reflection</h2>
+          <div class="video-area video-placeholder" role="img" aria-label="Video der Duo Show folgt">
+            Video folgt
+          </div>
+        </div>
+        <aside class="stats">
+          <h2>Stats</h2>
+          <ul>
+            <li>Dual Reflection</li>
+            <li>Länge: 5 Minuten</li>
+            <li>Showfarben individualisierbar</li>
+            <li>Logopainting verfügbar</li>
+          </ul>
+        </aside>
+      </section>
     </main>
+    <footer class="site-footer">
+      <nav aria-label="Rechtliche Hinweise">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
     <script>
       document.getElementById("play-button").addEventListener("click", function () {
         var videoArea = document.getElementById("video-area");
         videoArea.innerHTML =
-          '<iframe src="https://www.youtube-nocookie.com/embed/cZunRCSPVKQ?autoplay=1" title="Squared Lights" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+          '<div class="video-consent">' +
+            '<p>Durch das Laden wird eine Verbindung zu YouTube hergestellt. Dabei können Daten an YouTube übertragen werden.</p>' +
+            '<button id="load-video" type="button">Video laden</button>' +
+            '<a href="datenschutz.html">Datenschutzhinweise</a>' +
+          '</div>';
+        document.getElementById("load-video").addEventListener("click", function () {
+          videoArea.innerHTML =
+            '<iframe src="https://www.youtube-nocookie.com/embed/cZunRCSPVKQ?autoplay=1" title="Squared Lights" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+        });
       });
     </script>
   </body>

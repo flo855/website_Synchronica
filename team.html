@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Team - Team Synchronica</title>
+    <link rel="stylesheet" href="legal.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -132,21 +133,32 @@
         line-height: 1.6;
       }
 
+      .profile p + p {
+        padding-top: 0;
+      }
+
       .back {
         position: fixed;
         top: 24px;
         left: 24px;
-        padding: 10px 14px;
-        border: 1px solid #fff;
-        border-radius: 6px;
+        z-index: 10;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
         color: #fff;
+        font-size: 1.75rem;
+        line-height: 1;
         text-decoration: none;
       }
 
       .back:hover,
       .back:focus-visible {
-        background: #fff;
-        color: #000;
+        background: transparent;
+        color: #bbb;
       }
 
       @media (max-width: 700px) {
@@ -165,33 +177,58 @@
         <a href="index.html">Startseite</a>
         <a href="team.html">Team</a>
         <a href="shows.html">Shows</a>
-        <a href="media.html">Media</a>
         <a href="contact.html">Contact</a>
       </nav>
     </details>
-    <a class="back" href="index.html">Zurück zur Startseite</a>
+    <a class="back" href="index.html" aria-label="Zurück zur Startseite">←</a>
     <main>
       <h1>Unser Team</h1>
       <div class="team-grid">
         <article class="profile">
-          <h2>Ronja</h2>
-          <p class="role">Mitbegründerin von Synchronica</p>
-          <img src="Ronja_Bild.jpg" alt="Ronja mit Jonglierkeulen" />
+          <h2>Florian Lange</h2>
+          <p class="role">Mitbegründer von Synchronica</p>
+          <img src="Flo.png" alt="Florian Lange mit Jonglierkeulen" />
           <p>
-            Ronja ist eine ehrgeizige Newcomerin mit Gespür für Musik und Inszenierung. Bei der Deutschen
-            Synchron-Meisterschaft im Jonglieren gewannen Flo und Ronja gemeinsam eine Medaille.
+            Durch die Verbindung von Jonglage auf Weltklasseniveau und außergewöhnlicher Kreativität bringt Florian
+            Lange eindrucksvolle Momente auf die Bühne, die das Publikum nachhaltig zum Staunen bringen.
+          </p>
+          <p>
+            Mit sieben Deutschen Meistertiteln, einer Platzierung unter den 40 besten Jongleuren weltweit und
+            internationalen Showauftritten – darunter ein Auftritt in der Gala der weltweit größten
+            Jonglierconvention 2026 – vereint er herausragende sportliche Erfolge mit internationaler
+            Bühnenerfahrung und künstlerischem Anspruch.
+          </p>
+          <p>
+            Als Teil von Synchronica entwickelt er gemeinsam mit Ronja eigens konzipierte visuelle Bühnenbilder,
+            die die Jonglage mit eindrucksvollen Lichteffekten untermalen.
           </p>
         </article>
         <article class="profile">
-          <h2>Flo</h2>
-          <p class="role">Mitbegründer von Synchronica</p>
-          <img src="Flo_Bild.jpg" alt="Flo mit Jonglierkeulen" />
+          <h2>Ronja Seifried</h2>
+          <p class="role">Mitbegründerin von Synchronica</p>
+          <img src="Ronja.png" alt="Ronja Seifried mit Jonglierkeulen" />
           <p>
-            Flo hat sieben deutsche Meistertitel in technischer Jonglage gewonnen, gehörte 2025 zu den
-            Top 40 Jugglers und trat bei der Gala der weltgrößten Jonglierconvention auf.
+            Ronja Seifried ist eine ehrgeizige Newcomerin in der Jonglage mit einem ausgeprägten Gespür für Rhythmus,
+            Bewegung und choreografische Inszenierung.
+          </p>
+          <p>
+            2026 gewann sie gemeinsam mit Florian eine Medaille bei der Deutschen Synchronmeisterschaft im
+            technischen Jonglieren. Ihre vielseitige Bühnenerfahrung sammelte sie bereits seit ihrer Kindheit in
+            unterschiedlichen künstlerischen Disziplinen und Freizeitprojekten.
+          </p>
+          <p>
+            Als Teil von Synchronica entwickelt sie gemeinsam mit Florian visuell eindrucksvolle Showkonzepte, in
+            denen Jonglage, Licht und Musik zu einer dynamischen Inszenierung mit überraschenden Höhepunkten
+            verschmelzen.
           </p>
         </article>
       </div>
     </main>
+    <footer class="site-footer">
+      <nav aria-label="Rechtliche Hinweise">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
   </body>
 </html>

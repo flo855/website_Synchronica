@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Welche Show passt zu meinem Event? - Team Synchronica</title>
+    <link rel="stylesheet" href="legal.css" />
     <style>
       html,
       body {
@@ -78,7 +79,7 @@
       main {
         width: min(760px, calc(100% - 40px));
         margin: 0 auto;
-        padding: 60px 0;
+        padding: 96px 0 60px;
       }
 
       .back {
@@ -86,17 +87,23 @@
         top: 24px;
         left: 24px;
         z-index: 1;
-        padding: 10px 14px;
-        border: 1px solid #fff;
-        border-radius: 6px;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
         color: #fff;
+        font-size: 1.75rem;
+        line-height: 1;
         text-decoration: none;
       }
 
       .back:hover,
       .back:focus-visible {
-        background: #fff;
-        color: #000;
+        background: transparent;
+        color: #bbb;
       }
 
       h1 {
@@ -236,12 +243,11 @@
         <a href="index.html">Startseite</a>
         <a href="team.html">Team</a>
         <a href="shows.html">Shows</a>
-        <a href="media.html">Media</a>
         <a href="contact.html">Contact</a>
       </nav>
     </details>
     <main>
-      <a class="back" href="shows.html">Zurück zu den Shows</a>
+      <a class="back" href="shows.html" aria-label="Zurück zu den Shows">←</a>
       <h1>Welche Show passt zu meinem Event?</h1>
       <form id="show-form">
         <div class="measurements">
@@ -314,5 +320,11 @@
         document.getElementById("result").hidden = false;
       });
     </script>
+    <footer class="site-footer">
+      <nav aria-label="Rechtliche Hinweise">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
   </body>
 </html>

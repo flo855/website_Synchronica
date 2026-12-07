@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Team Synchronica</title>
+    <link rel="stylesheet" href="legal.css" />
     <style>
       html,
       body {
@@ -13,16 +14,28 @@
       }
 
       body {
+        position: relative;
+        isolation: isolate;
         min-height: 100vh;
-        display: grid;
-        place-items: center;
-        background: #000;
+        background: #05070b;
         color: #fff;
+        font-family: Arial, sans-serif;
+      }
+
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 20;
+        height: 104px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
       }
 
       .menu {
-        position: fixed;
-        top: 24px;
+        position: absolute;
+        top: 30px;
         right: 24px;
         z-index: 10;
       }
@@ -41,12 +54,8 @@
         display: none;
       }
 
-      .menu summary::before {
-        content: "";
-      }
-
-      .menu summary span,
       .menu summary::before,
+      .menu summary span,
       .menu summary::after {
         content: "";
         width: 30px;
@@ -60,7 +69,7 @@
         position: absolute;
         top: 52px;
         right: 0;
-        min-width: 180px;
+        min-width: 200px;
         padding: 8px;
         background: #111;
         border: 1px solid #333;
@@ -71,7 +80,6 @@
         display: block;
         padding: 12px 14px;
         color: #fff;
-        font-family: Arial, sans-serif;
         text-decoration: none;
         border-radius: 5px;
       }
@@ -82,59 +90,313 @@
       }
 
       .logo {
-        position: fixed;
-        top: 24px;
-        left: 50%;
         width: min(34vw, 280px);
-        max-height: 120px;
+        max-height: 80px;
         object-fit: contain;
         margin: 0;
-        transform: translateX(-50%);
       }
 
-      .contact {
-        position: fixed;
-        top: 24px;
-        left: 24px;
-        padding: 10px 18px;
+      main {
+        position: relative;
+        z-index: 1;
+        margin-top: 104px;
+      }
+
+      .hero {
+        min-height: calc(100vh - 104px);
+        min-height: calc(100svh - 104px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 44%);
+        align-items: center;
+        gap: 32px;
+        padding: 48px max(32px, 6vw) 64px;
+        box-sizing: border-box;
+      }
+
+      .hero-content {
+        width: 100%;
+        padding: 8px 0 24px 32px;
+        background: #000;
+        text-align: left;
+      }
+
+      .hero h1 {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 auto 16px;
+        padding: 8px 16px;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        text-align: left;
+      }
+
+      .hero-intro {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 8px 16px;
+        color: #e2e8ed;
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        line-height: 1.6;
+        text-align: left;
+      }
+
+      .hero-actions {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 0 16px;
+      }
+
+      .hero-small-image {
+        width: min(220px, calc(100% - 32px));
+        height: 150px;
+        display: block;
+        margin: 24px 16px 0;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 8px;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: auto;
+        max-height: calc(100svh - 160px);
+        object-fit: contain;
+        object-position: center;
+        border-radius: 10px;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 13px 20px;
         border: 1px solid #fff;
         border-radius: 6px;
-        background: #000;
         color: #fff;
-        font-family: Arial, sans-serif;
+        font-weight: 700;
         text-decoration: none;
       }
 
-      .contact:hover,
-      .contact:focus-visible {
+      .button:hover,
+      .button:focus-visible {
         background: #fff;
         color: #000;
       }
 
-      .tagline {
+      .content-section {
+        width: 100%;
+        padding: 8px 0;
+        background: #000;
+      }
+
+      .references {
+        padding: 72px 0;
+      }
+
+      .content-section h2,
+      .closing-contact h2 {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 0 14px;
+        padding: 8px 16px;
+        font-size: clamp(2rem, 5vw, 3rem);
+        text-align: center;
+      }
+
+      .section-intro {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
         margin: 0;
-        color: #fff;
-        font-family: Arial, sans-serif;
-        font-size: clamp(1.5rem, 5vw, 3.5rem);
+        padding: 8px 14px;
+        color: #e0e5e9;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .reference-list {
+        display: flex;
+        width: min(1040px, calc(100% - 40px));
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 24px auto 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .reference-list li {
+        padding: 12px 16px;
+        font-size: 1.35rem;
         font-weight: 700;
         text-align: center;
+      }
+
+      .closing-contact {
+        margin: 72px 0 88px;
+        padding: 8px 0 24px;
+        background: #000;
+        text-align: center;
+      }
+
+      .closing-contact p {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 0 24px;
+        padding: 8px 14px;
+        color: #e2e8ed;
+        line-height: 1.6;
+      }
+
+      .hero-intro span {
+        display: inline-block;
+        max-width: 620px;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 32px 16px 48px;
+        }
+
+        .hero-content {
+          padding-left: 0;
+        }
+
+        .hero-small-image {
+          width: 180px;
+          height: 120px;
+        }
+
+        .hero-image {
+          max-width: 520px;
+          max-height: none;
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .references {
+          padding: 56px 0;
+        }
+
+        .reference-list {
+          width: min(1040px, calc(100% - 32px));
+        }
+
+        .menu {
+          top: 22px;
+          right: 12px;
+        }
+
+        .site-header {
+          height: 88px;
+        }
+
+        .logo {
+          width: min(48vw, 220px);
+          max-height: 68px;
+        }
+
+        main {
+          margin-top: 88px;
+        }
+
+        .hero {
+          min-height: calc(100vh - 88px);
+          min-height: calc(100svh - 88px);
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 32px 16px 48px;
+        }
+
+        .hero-content {
+          padding-left: 0;
+        }
+
+        .hero-actions {
+          padding: 0 16px;
+        }
+
+        .hero-image {
+          max-height: none;
+          width: 100%;
+          height: auto;
+        }
       }
     </style>
   </head>
   <body>
-    <details class="menu">
-      <summary aria-label="Menü öffnen">
-        <span></span>
-      </summary>
-      <nav aria-label="Hauptmenü">
-        <a href="team.html">Team</a>
-        <a href="shows.html">Shows</a>
-        <a href="media.html">Media</a>
-        <a href="contact.html">Contact</a>
+    <header class="site-header">
+      <img class="logo" src="LOGO_Original_colours.png" alt="Team Synchronica" />
+      <details class="menu">
+        <summary aria-label="Menü öffnen">
+          <span></span>
+        </summary>
+        <nav aria-label="Hauptmenü">
+          <a href="team.html">Team</a>
+          <a href="shows.html">Shows</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <h1 id="hero-title">LED Jonglage Acts</h1>
+          <p class="hero-intro">
+            <span>Spektakuläre Jonglage und leuchtende Bilder für Galas, Firmenevents und besondere Momente.</span>
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="shows.html">Shows entdecken</a>
+            <a
+              class="button"
+              href="https://youtube.com/shorts/bBePvtO1LnE"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Showreel</a>
+            <a class="button" href="contact.html">Event anfragen</a>
+          </div>
+          <img
+            class="hero-small-image"
+            src="Screenshot 2026-11-28 153814.png"
+            alt="Synchronica Auftritt"
+          />
+        </div>
+        <img class="hero-image" src="DSC00644.jpg" alt="LED Jonglage von Team Synchronica" />
+      </section>
+
+      <section class="references" id="referenzen" aria-labelledby="references-title">
+        <div class="content-section">
+          <h2 id="references-title">Unternehmen &amp; Galas</h2>
+          <p class="section-intro">Eine Auswahl bisheriger Auftritte.</p>
+          <ul class="reference-list">
+            <li>KiKa</li>
+            <li>European Juggling Convention 2026</li>
+            <li>IHK</li>
+            <li>Technische Hochschule Köln</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="closing-contact" id="kontakt" aria-labelledby="contact-title">
+        <h2 id="contact-title">Ihr Event verdient einen besonderen Auftritt.</h2>
+        <p>Wir freuen uns darauf, von Ihnen zu hören.</p>
+        <a class="button" href="contact.html">Kontakt aufnehmen</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Rechtliche Hinweise">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
       </nav>
-    </details>
-    <img class="logo" src="LOGO_Original_colours.png" alt="Team Synchronica" />
-    <a class="contact" href="mailto:synchronica.show@gmail.com">Contact</a>
-    <h1 class="tagline">LED Jonglage Acts</h1>
+    </footer>
   </body>
 </html>
