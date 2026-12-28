@@ -106,11 +106,6 @@
         color: #bbb;
       }
 
-      h1 {
-        margin: 0 0 24px;
-        font-size: clamp(2.5rem, 7vw, 5.5rem);
-      }
-
       .show {
         display: grid;
         grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
@@ -164,18 +159,6 @@
         text-align: center;
         text-indent: 6px;
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-      }
-
-      .video-placeholder {
-        box-sizing: border-box;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        border: 1px dashed #666;
-        color: #fff;
-        font-size: clamp(1.25rem, 3vw, 2rem);
-        font-weight: 700;
-        text-align: center;
       }
 
       .video-consent {
@@ -255,15 +238,17 @@
     </details>
     <main>
       <a class="back" href="index.html" aria-label="Zurück zur Startseite">←</a>
-      <h1 id="squared-lights-title">Squared Lights</h1>
-      <section class="show" aria-labelledby="squared-lights-title">
-        <div class="video-area" id="video-area">
-          <img src="Squared_Lights.jpeg" alt="Squared Lights" />
-          <button class="play-button" id="play-button" type="button" aria-label="Zum Laden des Squared Lights Videos">▶</button>
+      <section class="show" aria-labelledby="duo-show-title">
+        <div>
+          <h1 class="show-title" id="duo-show-title">Dual Reflection</h1>
+          <div class="video-area" data-video-id="tkrrhyXq6SU" data-video-title="Dual Reflection">
+            <button class="play-button" type="button" aria-label="Dual Reflection Video laden">▶</button>
+          </div>
         </div>
         <aside class="stats">
           <h2>Stats</h2>
           <ul>
+            <li>Dual Reflection</li>
             <li>Länge: 5 Minuten</li>
             <li>Showfarben individualisierbar</li>
             <li>Logopainting verfügbar</li>
@@ -271,17 +256,17 @@
         </aside>
       </section>
 
-      <section class="show" aria-labelledby="duo-show-title">
+      <section class="show" aria-labelledby="squared-lights-title">
         <div>
-          <h2 class="show-title" id="duo-show-title">Dual Reflection</h2>
-          <div class="video-area video-placeholder" role="img" aria-label="Video der Duo Show folgt">
-            Video folgt
+          <h2 class="show-title" id="squared-lights-title">Squared Lights</h2>
+          <div class="video-area" id="squared-lights-video" data-video-id="cZunRCSPVKQ" data-video-title="Squared Lights">
+            <img src="Squared_Lights.jpeg" alt="Squared Lights" />
+            <button class="play-button" type="button" aria-label="Squared Lights Video laden">▶</button>
           </div>
         </div>
         <aside class="stats">
           <h2>Stats</h2>
           <ul>
-            <li>Dual Reflection</li>
             <li>Länge: 5 Minuten</li>
             <li>Showfarben individualisierbar</li>
             <li>Logopainting verfügbar</li>
@@ -296,17 +281,27 @@
       </nav>
     </footer>
     <script>
-      document.getElementById("play-button").addEventListener("click", function () {
-        var videoArea = document.getElementById("video-area");
-        videoArea.innerHTML =
-          '<div class="video-consent">' +
-            '<p>Durch das Laden wird eine Verbindung zu YouTube hergestellt. Dabei können Daten an YouTube übertragen werden.</p>' +
-            '<button id="load-video" type="button">Video laden</button>' +
-            '<a href="datenschutz.html">Datenschutzhinweise</a>' +
-          '</div>';
-        document.getElementById("load-video").addEventListener("click", function () {
+      document.querySelectorAll(".video-area .play-button").forEach(function (playButton) {
+        playButton.addEventListener("click", function () {
+          var videoArea = playButton.closest(".video-area");
+          var videoId = videoArea.dataset.videoId;
+          var videoTitle = videoArea.dataset.videoTitle;
           videoArea.innerHTML =
-            '<iframe src="https://www.youtube-nocookie.com/embed/cZunRCSPVKQ?autoplay=1" title="Squared Lights" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+            '<div class="video-consent">' +
+              '<p>Durch das Laden wird eine Verbindung zu YouTube hergestellt. Dabei können Daten an YouTube übertragen werden.</p>' +
+              '<button class="load-video" type="button">Video laden</button>' +
+              '<a href="datenschutz.html">Datenschutzhinweise</a>' +
+            '</div>';
+          videoArea.querySelector(".load-video").addEventListener("click", function () {
+            var iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1";
+            iframe.title = videoTitle;
+            iframe.loading = "lazy";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.allowFullscreen = true;
+            videoArea.replaceChildren(iframe);
+          });
         });
       });
     </script>
