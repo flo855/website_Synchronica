@@ -3,39 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact - Team Synchronica</title>
+    <meta
+      name="description"
+      content="Fragen Sie Team Synchronica für Ihr Event an. Wir freuen uns auf Ihre Nachricht."
+    />
+    <title>Kontakt – Team Synchronica</title>
     <link rel="stylesheet" href="legal.css" />
     <style>
+      :root {
+        color-scheme: dark;
+        --page: #050912;
+        --panel: #0c1422;
+        --muted: #b7c1d1;
+        --line: rgba(191, 212, 255, 0.2);
+        --accent: #87e9e3;
+      }
+
       * {
         box-sizing: border-box;
       }
 
-      html,
       body {
-        min-height: 100%;
-        margin: 0;
-      }
-
-      body {
+        min-width: 320px;
         min-height: 100vh;
-        background: #000;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 18% 0%, rgba(12, 87, 107, 0.28), transparent 42%),
+          var(--page);
         color: #fff;
         font-family: Arial, sans-serif;
       }
 
+      .site-header {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px clamp(20px, 5vw, 72px);
+      }
+
+      .brand {
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
       .menu {
-        position: fixed;
-        top: 24px;
-        right: 24px;
-        z-index: 10;
+        position: relative;
       }
 
       .menu summary {
-        width: 44px;
-        height: 44px;
         display: grid;
+        width: 48px;
+        height: 48px;
         place-content: center;
         gap: 6px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: rgba(5, 9, 18, 0.5);
         cursor: pointer;
         list-style: none;
       }
@@ -47,75 +77,145 @@
       .menu summary::before,
       .menu summary span,
       .menu summary::after {
-        content: "";
-        width: 30px;
-        height: 3px;
-        display: block;
-        background: #fff;
+        width: 20px;
+        height: 2px;
         border-radius: 2px;
+        background: #fff;
+        content: "";
       }
 
       .menu nav {
         position: absolute;
-        top: 52px;
+        top: 58px;
         right: 0;
-        min-width: 180px;
+        min-width: 190px;
         padding: 8px;
-        background: #111;
-        border: 1px solid #333;
-        border-radius: 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
       }
 
       .menu a {
         display: block;
         padding: 12px 14px;
-        border-radius: 5px;
+        border-radius: 7px;
         color: #fff;
         text-decoration: none;
       }
 
       .menu a:hover,
       .menu a:focus-visible {
-        background: #333;
+        background: rgba(255, 255, 255, 0.1);
       }
 
       main {
-        width: min(760px, calc(100% - 40px));
+        display: grid;
+        width: min(1120px, calc(100% - 40px));
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        align-items: center;
+        gap: clamp(36px, 7vw, 100px);
         margin: 0 auto;
-        padding: 96px 0 48px;
+        padding: 150px 0 72px;
+      }
+
+      .intro .eyebrow {
+        margin: 0 0 18px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
       }
 
       h1 {
-        margin: 0 0 28px;
-        font-size: clamp(2.5rem, 8vw, 4rem);
+        margin: 0;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        letter-spacing: -0.055em;
+        line-height: 1;
+      }
+
+      .intro-copy {
+        margin: 22px 0 30px;
+        color: #e0e7f2;
+        font-size: 1.1rem;
+        line-height: 1.7;
+      }
+
+      .direct-email {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .form-card {
+        padding: clamp(24px, 4vw, 40px);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(12, 20, 34, 0.88);
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.3);
+      }
+
+      .form-card > p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .form-success {
+        margin: 0 0 22px;
+        padding: 14px 16px;
+        border: 1px solid rgba(135, 233, 227, 0.45);
+        border-radius: 10px;
+        background: rgba(135, 233, 227, 0.1);
+        color: #d9fffc;
+        line-height: 1.55;
       }
 
       form {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 18px 16px;
       }
 
       label {
         display: grid;
-        gap: 8px;
-        font-size: 1rem;
+        align-content: start;
+        gap: 9px;
+        color: #f3f5f9;
+        font-size: 0.92rem;
+        font-weight: 700;
       }
 
       .required-mark {
-        color: #ff7b7b;
+        color: var(--accent);
       }
 
       input,
       select,
       textarea {
         width: 100%;
-        padding: 12px;
-        border: 1px solid #666;
-        border-radius: 5px;
-        background: #111;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid rgba(191, 212, 255, 0.25);
+        border-radius: 9px;
+        outline: none;
+        background: #080e19;
         color: #fff;
         font: inherit;
+        font-weight: 400;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #8591a4;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(135, 233, 227, 0.13);
       }
 
       textarea {
@@ -127,49 +227,63 @@
         grid-column: 1 / -1;
       }
 
-      button {
-        justify-self: start;
-        padding: 12px 22px;
-        border: 1px solid #fff;
-        border-radius: 5px;
-        background: #fff;
-        color: #000;
-        font: inherit;
+      .form-trap {
+        position: absolute;
+        left: -10000px;
+      }
+
+      .submit-button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 22px;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        background: var(--accent);
+        color: #07111b;
         cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        transition: background 160ms ease, transform 160ms ease;
       }
 
-      button:hover,
-      button:focus-visible {
-        background: #ddd;
+      .submit-button:hover,
+      .submit-button:focus-visible {
+        transform: translateY(-2px);
+        background: #fff;
       }
 
-      .back {
-        position: fixed;
-        top: 24px;
-        left: 24px;
-        z-index: 10;
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        color: #fff;
-        font-size: 1.75rem;
-        line-height: 1;
-        text-decoration: none;
+      .privacy-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 400;
+        line-height: 1.55;
       }
 
-      .back:hover,
-      .back:focus-visible {
-        background: transparent;
-        color: #bbb;
+      .privacy-note a {
+        color: #d7e8ff;
+        text-underline-offset: 3px;
       }
 
-      @media (max-width: 560px) {
+      @media (max-width: 760px) {
         main {
-          padding-top: 96px;
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding-top: 132px;
+        }
+
+        .intro-copy {
+          max-width: 540px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        main {
+          width: calc(100% - 32px);
+          padding: 116px 0 48px;
         }
 
         form {
@@ -179,85 +293,117 @@
         .full-width {
           grid-column: auto;
         }
+
+        .form-card {
+          padding: 22px 18px;
+        }
+
+        .submit-button {
+          width: 100%;
+        }
       }
     </style>
   </head>
   <body>
-    <details class="menu">
-      <summary aria-label="Menü öffnen">
-        <span></span>
-      </summary>
-      <nav aria-label="Hauptmenü">
-        <a href="index.html">Startseite</a>
-        <a href="team.html">Team</a>
-        <a href="shows.html">Shows</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </details>
+    <header class="site-header">
+      <a class="brand" href="index.html">Team Synchronica</a>
+      <details class="menu">
+        <summary aria-label="Menü öffnen"><span></span></summary>
+        <nav aria-label="Hauptmenü">
+          <a href="index.html">Startseite</a>
+          <a href="team.html">Team</a>
+          <a href="shows.html">Shows</a>
+          <a href="contact.html" aria-current="page">Kontakt</a>
+        </nav>
+      </details>
+    </header>
+
     <main>
-      <h1>Contact</h1>
-      <p>Mit <span class="required-mark" aria-hidden="true">*</span> markierte Felder sind Pflichtfelder.</p>
-      <form id="contact-form">
-        <label for="salutation">
-          Anrede
-          <select id="salutation" name="Anrede">
-            <option value="">Bitte auswählen</option>
-            <option>Frau</option>
-            <option>Herr</option>
-            <option>Divers</option>
-            <option>Keine Angabe</option>
-          </select>
-        </label>
-        <label for="first-name">
-          Vorname
-          <input id="first-name" name="Vorname" autocomplete="given-name" />
-        </label>
-        <label for="last-name">
-          Nachname
-          <input id="last-name" name="Nachname" autocomplete="family-name" />
-        </label>
-        <label for="company">
-          Firma
-          <input id="company" name="Firma" autocomplete="organization" />
-        </label>
-        <label for="email">
-          <span>E-Mail <span class="required-mark" aria-hidden="true">*</span></span>
-          <input id="email" name="E-Mail" type="email" autocomplete="email" required />
-        </label>
-        <label for="phone">
-          Telefon
-          <input id="phone" name="Telefon" type="tel" autocomplete="tel" />
-        </label>
-        <label class="full-width" for="message">
-          <span>Nachrichtentext <span class="required-mark" aria-hidden="true">*</span></span>
-          <textarea id="message" name="Nachricht" required></textarea>
-        </label>
-        <button class="full-width" type="submit">Absenden</button>
-      </form>
-      <a class="back" href="index.html" aria-label="Zurück zur Startseite">←</a>
+      <section class="intro" aria-labelledby="contact-title">
+        <p class="eyebrow">Wir freuen uns auf Ihre Nachricht</p>
+        <h1 id="contact-title">Lassen Sie uns Ihr Event besonders machen.</h1>
+        <p class="intro-copy">
+          Erzählen Sie uns ein wenig von Ihrem Anlass. Wir melden uns persönlich bei Ihnen zurück.
+        </p>
+        <p>
+          Sie möchten lieber direkt schreiben?<br />
+          <a class="direct-email" href="mailto:info@synchronica-shows.com">info@synchronica-shows.com</a>
+        </p>
+      </section>
+
+      <section class="form-card" aria-labelledby="form-title">
+        <h2 id="form-title">Kontaktanfrage</h2>
+        <p>Wir benötigen nur Ihre E-Mail-Adresse und Ihre Nachricht.</p>
+        <p class="form-success" id="form-success" role="status" aria-live="polite" hidden>
+          <strong>Nachricht gesendet!</strong> Vielen Dank für Ihre Anfrage. Wir melden uns so bald wie möglich.
+        </p>
+        <form action="https://formsubmit.co/info@synchronica-shows.com" method="POST">
+          <input type="hidden" name="_subject" value="Kontaktanfrage über synchronica-shows.com" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="https://synchronica-shows.com/contact.html?sent=true" />
+          <input class="form-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="salutation">
+            Anrede
+            <select id="salutation" name="Anrede">
+              <option value="">Bitte auswählen</option>
+              <option>Frau</option>
+              <option>Herr</option>
+              <option>Divers</option>
+              <option>Keine Angabe</option>
+            </select>
+          </label>
+          <label for="first-name">
+            Vorname
+            <input id="first-name" name="Vorname" autocomplete="given-name" />
+          </label>
+          <label for="last-name">
+            Nachname
+            <input id="last-name" name="Nachname" autocomplete="family-name" />
+          </label>
+          <label for="company">
+            Firma
+            <input id="company" name="Firma" autocomplete="organization" />
+          </label>
+          <label for="email">
+            <span>E-Mail <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="name@beispiel.de"
+              required
+            />
+          </label>
+          <label for="phone">
+            Telefon
+            <input id="phone" name="Telefon" type="tel" autocomplete="tel" />
+          </label>
+          <label class="full-width" for="message">
+            <span>Ihre Nachricht <span class="required-mark" aria-hidden="true">*</span></span>
+            <textarea id="message" name="Nachricht" placeholder="Worum geht es bei Ihrem Event?" required></textarea>
+          </label>
+          <button class="submit-button full-width" type="submit">Nachricht senden <span aria-hidden="true">→</span></button>
+          <p class="privacy-note full-width">
+            Mit dem Absenden werden Ihre Angaben zur Bearbeitung Ihrer Anfrage über FormSubmit
+            übermittelt. Weitere Informationen finden Sie in unserer
+            <a href="datenschutz.html">Datenschutzerklärung</a>.
+          </p>
+        </form>
+      </section>
     </main>
+
+    <script>
+      if (new URLSearchParams(window.location.search).get("sent") === "true") {
+        document.getElementById("form-success").hidden = false;
+      }
+    </script>
+
     <footer class="site-footer">
       <nav aria-label="Rechtliche Hinweise">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
     </footer>
-    <script>
-      document.getElementById("contact-form").addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        var fields = new FormData(event.currentTarget);
-        var message = Array.from(fields.entries())
-          .map(function (field) {
-            return field[0] + ": " + field[1];
-          })
-          .join("\n");
-        var subject = encodeURIComponent("Kontaktanfrage über die Website");
-        var body = encodeURIComponent(message);
-
-        window.location.href =
-          "mailto:info@synchronica-shows.com?subject=" + subject + "&body=" + body;
-      });
-    </script>
   </body>
 </html>

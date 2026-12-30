@@ -3,36 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shows - Team Synchronica</title>
+    <meta
+      name="description"
+      content="Entdecke die LED-Jonglage-Shows von Team Synchronica: Dual Reflection und Squared Lights."
+    />
+    <title>Shows – Team Synchronica</title>
     <link rel="stylesheet" href="legal.css" />
     <style>
-      html,
-      body {
-        width: 100%;
-        min-height: 100%;
-        margin: 0;
+      :root {
+        color-scheme: dark;
+        --page: #050912;
+        --panel: rgba(11, 19, 34, 0.88);
+        --muted: #b7c1d1;
+        --line: rgba(191, 212, 255, 0.17);
+        --accent: #87e9e3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
-        min-height: 100vh;
-        background: #000;
+        min-width: 320px;
+        margin: 0;
+        background: var(--page);
         color: #fff;
         font-family: Arial, sans-serif;
       }
 
+      .site-header {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px clamp(20px, 5vw, 72px);
+      }
+
+      .brand {
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
       .menu {
-        position: fixed;
-        top: 24px;
-        right: 24px;
-        z-index: 10;
+        position: relative;
       }
 
       .menu summary {
-        width: 44px;
-        height: 44px;
         display: grid;
+        width: 48px;
+        height: 48px;
         place-content: center;
         gap: 6px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: rgba(5, 9, 18, 0.5);
         cursor: pointer;
         list-style: none;
       }
@@ -44,243 +78,478 @@
       .menu summary::before,
       .menu summary span,
       .menu summary::after {
-        content: "";
-        width: 30px;
-        height: 3px;
-        display: block;
-        background: #fff;
+        width: 20px;
+        height: 2px;
         border-radius: 2px;
+        background: #fff;
+        content: "";
       }
 
       .menu nav {
         position: absolute;
-        top: 52px;
+        top: 58px;
         right: 0;
-        min-width: 180px;
+        min-width: 190px;
         padding: 8px;
-        background: #111;
-        border: 1px solid #333;
-        border-radius: 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #0c1422;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
       }
 
       .menu a {
         display: block;
         padding: 12px 14px;
-        border-radius: 5px;
+        border-radius: 7px;
         color: #fff;
         text-decoration: none;
       }
 
       .menu a:hover,
       .menu a:focus-visible {
-        background: #333;
+        background: rgba(255, 255, 255, 0.1);
       }
 
-      main {
-        width: min(1100px, calc(100% - 40px));
-        margin: 0 auto;
-        padding: 96px 0 60px;
-      }
-
-      .back {
-        position: fixed;
-        top: 24px;
-        left: 24px;
-        z-index: 10;
-        width: 44px;
-        height: 44px;
+      .hero {
+        position: relative;
         display: grid;
-        place-items: center;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
+        min-height: min(760px, 92svh);
+        align-items: end;
+        overflow: hidden;
+        padding: 150px max(24px, calc((100% - 1120px) / 2)) 92px;
+        background: #071024 url("show-background.webp") center 48% / cover no-repeat;
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(4, 8, 17, 0.92), rgba(4, 8, 17, 0.28) 78%),
+          linear-gradient(0deg, #050912 0%, transparent 65%);
+        content: "";
+      }
+
+      .hero-content {
+        position: relative;
+        width: min(760px, 100%);
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6.5rem);
+        letter-spacing: -0.055em;
+        line-height: 0.98;
+      }
+
+      .hero-copy {
+        max-width: 590px;
+        margin: 24px 0 0;
+        color: #e0e7f2;
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
         color: #fff;
-        font-size: 1.75rem;
-        line-height: 1;
+        font-size: 0.95rem;
+        font-weight: 700;
         text-decoration: none;
+        transition: background 160ms ease, color 160ms ease, transform 160ms ease;
       }
 
-      .back:hover,
-      .back:focus-visible {
-        background: transparent;
-        color: #bbb;
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #07111b;
       }
 
-      .show {
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+        background: #fff;
+        color: #07111b;
+      }
+
+      .show-list {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 78px 0 30px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .section-heading p {
+        max-width: 360px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .show-card {
         display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-        gap: 32px;
-        align-items: start;
+        grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.85fr);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--panel);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
       }
 
-      .show + .show {
-        margin-top: 72px;
-      }
-
-      .show-title {
-        margin: 0 0 24px;
-        font-size: clamp(2rem, 5vw, 3.5rem);
+      .show-card + .show-card {
+        margin-top: 24px;
       }
 
       .video-area {
         position: relative;
-        width: 100%;
+        min-height: 320px;
         aspect-ratio: 16 / 9;
         overflow: hidden;
-        border-radius: 10px;
-        background: #000;
+        background: #071024;
       }
 
       .video-area img,
       .video-area iframe {
+        display: block;
         width: 100%;
         height: 100%;
         border: 0;
       }
 
       .video-area img {
-        display: block;
         object-fit: cover;
       }
 
       .play-button {
         position: absolute;
-        inset: 50% auto auto 50%;
-        width: 84px;
-        height: 84px;
-        transform: translate(-50%, -50%);
-        border: 0;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.92);
-        color: #1565c0;
-        cursor: pointer;
-        font-size: 34px;
-        line-height: 84px;
-        text-align: center;
-        text-indent: 6px;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-      }
-
-      .video-consent {
+        top: 50%;
+        left: 50%;
         display: grid;
+        width: 72px;
+        height: 72px;
         place-items: center;
-        gap: 12px;
-        height: 100%;
-        box-sizing: border-box;
-        padding: 24px;
-        text-align: center;
-      }
-
-      .video-consent p {
-        max-width: 520px;
-        margin: 0;
-        font-size: clamp(0.95rem, 2vw, 1.1rem);
-        line-height: 1.5;
-      }
-
-      .video-consent button {
-        padding: 12px 18px;
-        border: 1px solid #fff;
-        border-radius: 6px;
-        background: #000;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        background: rgba(5, 9, 18, 0.72);
         color: #fff;
         cursor: pointer;
-        font-size: 1rem;
-        font-weight: 700;
-      }
-
-      .video-consent button:hover,
-      .video-consent button:focus-visible {
-        background: #fff;
-        color: #000;
+        font-size: 1.5rem;
+        text-indent: 4px;
+        transition: background 160ms ease, transform 160ms ease;
       }
 
       .play-button:hover,
       .play-button:focus-visible {
+        transform: translate(-50%, -50%) scale(1.07);
         background: #fff;
-        transform: translate(-50%, -50%) scale(1.05);
+        color: #07111b;
       }
 
-      .stats h2 {
-        margin: 0 0 18px;
-        font-size: clamp(2rem, 5vw, 3.5rem);
+      .video-consent {
+        display: grid;
+        min-height: 100%;
+        align-content: center;
+        justify-items: center;
+        gap: 14px;
+        padding: 28px;
+        text-align: center;
       }
 
-      .stats ul {
+      .video-consent p {
+        max-width: 440px;
         margin: 0;
-        padding-left: 24px;
-        font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-        line-height: 1.7;
+        color: #e0e7f2;
+        line-height: 1.6;
+      }
+
+      .video-consent a {
+        color: #d7e8ff;
+      }
+
+      .video-consent button {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #07111b;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+      }
+
+      .show-details {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(24px, 4vw, 42px);
+      }
+
+      .show-number {
+        margin: 0 0 12px;
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .show-details h3 {
+        margin: 0;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        letter-spacing: -0.04em;
+      }
+
+      .show-details > p:not(.show-number) {
+        margin: 14px 0 22px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .show-features {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .show-features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #eef2f8;
+        font-size: 0.95rem;
+      }
+
+      .show-features li::before {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        content: "";
+      }
+
+      .contact-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: min(1120px, calc(100% - 40px));
+        margin: 56px auto 0;
+        padding: 32px clamp(22px, 4vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(110deg, rgba(21, 54, 75, 0.65), rgba(13, 20, 38, 0.82));
+      }
+
+      .contact-strip h2 {
+        margin: 0 0 8px;
+        font-size: clamp(1.35rem, 3vw, 2rem);
+      }
+
+      .contact-strip p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
       }
 
       @media (max-width: 760px) {
-        main {
-          padding-top: 96px;
+        .hero {
+          min-height: min(760px, 92svh);
+          padding: 140px 24px 72px;
+          background-image: url("show-background-mobile.webp");
+          background-position: center 58%;
         }
 
-        .show {
+        .hero::before {
+          background: linear-gradient(0deg, #050912 0%, rgba(4, 8, 17, 0.36) 100%);
+        }
+
+        .show-list {
+          padding-top: 56px;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .show-card {
           grid-template-columns: 1fr;
+        }
+
+        .video-area {
+          min-height: auto;
+        }
+
+        .show-details {
+          padding: 28px;
+        }
+
+        .contact-strip {
+          align-items: flex-start;
+          flex-direction: column;
+          margin-top: 38px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .site-header {
+          padding: 16px 18px;
+        }
+
+        .hero {
+          min-height: 720px;
+          min-height: 92svh;
+          padding: 128px 20px 56px;
+          background-position: 54% center;
+        }
+
+        .hero-actions {
+          align-items: stretch;
+          flex-direction: column;
+          width: min(300px, 100%);
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .show-list,
+        .contact-strip {
+          width: calc(100% - 32px);
+        }
+
+        .video-consent {
+          padding: 20px;
         }
       }
     </style>
   </head>
   <body>
-    <details class="menu">
-      <summary aria-label="Menü öffnen">
-        <span></span>
-      </summary>
-      <nav aria-label="Hauptmenü">
-        <a href="index.html">Startseite</a>
-        <a href="team.html">Team</a>
-        <a href="shows.html">Shows</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </details>
+    <header class="site-header">
+      <a class="brand" href="index.html">Team Synchronica</a>
+      <details class="menu">
+        <summary aria-label="Menü öffnen"><span></span></summary>
+        <nav aria-label="Hauptmenü">
+          <a href="index.html">Startseite</a>
+          <a href="team.html">Team</a>
+          <a href="shows.html" aria-current="page">Shows</a>
+          <a href="contact.html">Kontakt</a>
+        </nav>
+      </details>
+    </header>
+
     <main>
-      <a class="back" href="index.html" aria-label="Zurück zur Startseite">←</a>
-      <section class="show" aria-labelledby="duo-show-title">
-        <div>
-          <h1 class="show-title" id="duo-show-title">Dual Reflection</h1>
-          <div class="video-area" data-video-id="tkrrhyXq6SU" data-video-title="Dual Reflection">
-            <img src="https://img.youtube.com/vi/tkrrhyXq6SU/hqdefault.jpg" alt="Dual Reflection" />
-            <button class="play-button" type="button" aria-label="Dual Reflection Video laden">▶</button>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Licht. Bewegung. Staunen.</p>
+          <h1 id="hero-title">Shows, die<br />in Erinnerung bleiben.</h1>
+          <p class="hero-copy">
+            LED-Jonglage, die Räume verwandelt und besondere Momente schafft – live,
+            eindrucksvoll und passend zu Ihrem Event.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="contact.html">Show anfragen</a>
+            <a class="button" href="#shows">Unsere Shows entdecken</a>
           </div>
         </div>
-        <aside class="stats">
-          <h2>Stats</h2>
-          <ul>
-            <li>Dual Reflection</li>
-            <li>Länge: 5 Minuten</li>
-            <li>Showfarben individualisierbar</li>
-            <li>Logopainting verfügbar</li>
-          </ul>
-        </aside>
       </section>
 
-      <section class="show" aria-labelledby="squared-lights-title">
-        <div>
-          <h2 class="show-title" id="squared-lights-title">Squared Lights</h2>
-          <div class="video-area" id="squared-lights-video" data-video-id="cZunRCSPVKQ" data-video-title="Squared Lights">
-            <img src="Squared_Lights.jpeg" alt="Squared Lights" />
-            <button class="play-button" type="button" aria-label="Squared Lights Video laden">▶</button>
-          </div>
+      <section class="show-list" id="shows" aria-labelledby="shows-title">
+        <div class="section-heading">
+          <h2 id="shows-title">Unsere Shows</h2>
+          <p>Zwei eigenständige Acts – mit individuell anpassbaren Farben und optionalem Logopainting.</p>
         </div>
-        <aside class="stats">
-          <h2>Stats</h2>
-          <ul>
-            <li>Länge: 5 Minuten</li>
-            <li>Showfarben individualisierbar</li>
-            <li>Logopainting verfügbar</li>
-          </ul>
-        </aside>
+
+        <article class="show-card" aria-labelledby="dual-reflection-title">
+          <div class="video-area" data-video-id="tkrrhyXq6SU" data-video-title="Dual Reflection">
+            <img src="https://img.youtube.com/vi/tkrrhyXq6SU/hqdefault.jpg" alt="Dual Reflection – Showvideo-Vorschau" />
+            <button class="play-button" type="button" aria-label="Dual Reflection Video ansehen">▶</button>
+          </div>
+          <div class="show-details">
+            <p class="show-number">01 · LED-Jonglage</p>
+            <h3 id="dual-reflection-title">Dual Reflection</h3>
+            <p>Ein Zusammenspiel aus Licht, Bewegung und zwei Perspektiven – als kompakter Showact für besondere Anlässe.</p>
+            <ul class="show-features">
+              <li>Showdauer: 5 Minuten</li>
+              <li>Showfarben individualisierbar</li>
+              <li>Logopainting verfügbar</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="show-card" aria-labelledby="squared-lights-title">
+          <div class="video-area" data-video-id="cZunRCSPVKQ" data-video-title="Squared Lights">
+            <img src="Squared_Lights.jpeg" alt="Squared Lights – Full Juggling Act" />
+            <button class="play-button" type="button" aria-label="Squared Lights Video ansehen">▶</button>
+          </div>
+          <div class="show-details">
+            <p class="show-number">02 · LED-Jonglage</p>
+            <h3 id="squared-lights-title">Squared Lights</h3>
+            <p>Ein energiegeladener Jonglage-Act mit leuchtenden Requisiten und präzise abgestimmten Bildern.</p>
+            <ul class="show-features">
+              <li>Showdauer: 5 Minuten</li>
+              <li>Showfarben individualisierbar</li>
+              <li>Logopainting verfügbar</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="contact-strip" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Planen Sie ein Event?</h2>
+          <p>Wir beraten Sie gern und finden den passenden Act für Ihren Anlass.</p>
+        </div>
+        <a class="button primary" href="contact.html">Unverbindlich anfragen</a>
       </section>
     </main>
+
     <footer class="site-footer">
       <nav aria-label="Rechtliche Hinweise">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
     </footer>
+
     <script>
       document.querySelectorAll(".video-area .play-button").forEach(function (playButton) {
         playButton.addEventListener("click", function () {
@@ -289,7 +558,7 @@
           var videoTitle = videoArea.dataset.videoTitle;
           videoArea.innerHTML =
             '<div class="video-consent">' +
-              '<p>Durch das Laden wird eine Verbindung zu YouTube hergestellt. Dabei können Daten an YouTube übertragen werden.</p>' +
+              '<p>Beim Laden des Videos wird eine Verbindung zu YouTube hergestellt. Dabei können Daten an YouTube übertragen werden.</p>' +
               '<button class="load-video" type="button">Video laden</button>' +
               '<a href="datenschutz.html">Datenschutzhinweise</a>' +
             '</div>';
