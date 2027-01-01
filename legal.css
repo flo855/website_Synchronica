@@ -21,6 +21,133 @@
   text-underline-offset: 4px;
 }
 
+.page-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #000;
+}
+
+.page-header .back-to-home {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.page-header .back-to-home:hover,
+.page-header .back-to-home:focus-visible {
+  color: rgb(122, 211, 91);
+}
+
+.page-header .page-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: block;
+  width: min(34vw, 280px);
+  max-height: 64px;
+  transform: translate(-50%, -50%);
+}
+
+.page-header .page-logo img {
+  display: block;
+  width: 100%;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+.page-header .menu {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.page-header .menu summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-content: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.page-header .menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-header .menu summary::before,
+.page-header .menu summary span,
+.page-header .menu summary::after {
+  display: block;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  content: "";
+}
+
+.page-header .menu nav {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  padding: 8px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #111;
+}
+
+.page-header .menu a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 5px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.page-header .menu a:hover,
+.page-header .menu a:focus-visible {
+  background: #333;
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    height: 68px;
+  }
+
+  .page-header .page-logo {
+    width: min(48vw, 220px);
+    max-height: 56px;
+  }
+
+  .page-header .page-logo img {
+    max-height: 56px;
+  }
+
+  .page-header .menu {
+    right: 12px;
+  }
+}
+
 .legal-page {
   width: min(820px, calc(100% - 40px));
   margin: 0 auto;

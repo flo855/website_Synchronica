@@ -137,30 +137,6 @@
         padding-top: 0;
       }
 
-      .back {
-        position: fixed;
-        top: 24px;
-        left: 24px;
-        z-index: 10;
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        color: #fff;
-        font-size: 1.75rem;
-        line-height: 1;
-        text-decoration: none;
-      }
-
-      .back:hover,
-      .back:focus-visible {
-        background: transparent;
-        color: #bbb;
-      }
-
       @media (max-width: 700px) {
         .team-grid {
           grid-template-columns: 1fr;
@@ -169,18 +145,23 @@
     </style>
   </head>
   <body>
-    <details class="menu">
-      <summary aria-label="Menü öffnen">
-        <span></span>
-      </summary>
-      <nav aria-label="Hauptmenü">
-        <a href="index.html">Startseite</a>
-        <a href="team.html">Team</a>
-        <a href="shows.html">Shows</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </details>
-    <a class="back" href="index.html" aria-label="Zurück zur Startseite">←</a>
+    <header class="page-header">
+      <a class="back-to-home" href="index.html" aria-label="Zurück zur Startseite">←</a>
+      <a class="page-logo" href="index.html" aria-label="Team Synchronica – Startseite">
+        <img src="LOGO_Original_colours.png" alt="Team Synchronica" />
+      </a>
+      <details class="menu">
+        <summary aria-label="Menü öffnen">
+          <span></span>
+        </summary>
+        <nav aria-label="Hauptmenü">
+          <a href="index.html">Startseite</a>
+          <a href="team.html">Team</a>
+          <a href="shows.html">Shows</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </details>
+    </header>
     <main>
       <h1>Unser Team</h1>
       <div class="team-grid">

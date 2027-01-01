@@ -12,11 +12,11 @@
     <style>
       :root {
         color-scheme: dark;
-        --page: #050912;
-        --panel: rgba(11, 19, 34, 0.88);
+        --page: #000;
+        --panel: rgba(11, 11, 11, 0.96);
         --muted: #b7c1d1;
-        --line: rgba(191, 212, 255, 0.17);
-        --accent: #87e9e3;
+        --line: rgba(122, 211, 91, 0.2);
+        --accent: rgb(122, 211, 91);
       }
 
       * {
@@ -35,25 +35,6 @@
         font-family: Arial, sans-serif;
       }
 
-      .site-header {
-        position: absolute;
-        inset: 0 0 auto;
-        z-index: 5;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 24px clamp(20px, 5vw, 72px);
-      }
-
-      .brand {
-        color: #fff;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        text-decoration: none;
-        text-transform: uppercase;
-      }
-
       .menu {
         position: relative;
       }
@@ -66,7 +47,7 @@
         gap: 6px;
         border: 1px solid var(--line);
         border-radius: 50%;
-        background: rgba(5, 9, 18, 0.5);
+        background: rgba(0, 0, 0, 0.5);
         cursor: pointer;
         list-style: none;
       }
@@ -93,7 +74,7 @@
         padding: 8px;
         border: 1px solid var(--line);
         border-radius: 12px;
-        background: #0c1422;
+        background: #0b0b0b;
         box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
       }
 
@@ -117,16 +98,7 @@
         align-items: end;
         overflow: hidden;
         padding: 150px max(24px, calc((100% - 1120px) / 2)) 92px;
-        background: #071024 url("show-background.webp") center 48% / cover no-repeat;
-      }
-
-      .hero::before {
-        position: absolute;
-        inset: 0;
-        background:
-          linear-gradient(90deg, rgba(4, 8, 17, 0.92), rgba(4, 8, 17, 0.28) 78%),
-          linear-gradient(0deg, #050912 0%, transparent 65%);
-        content: "";
+        background: #000;
       }
 
       .hero-content {
@@ -173,6 +145,7 @@
         padding: 0 20px;
         border: 1px solid rgba(255, 255, 255, 0.7);
         border-radius: 999px;
+        margin-left: 60px;
         color: #fff;
         font-size: 0.95rem;
         font-weight: 700;
@@ -239,7 +212,7 @@
         min-height: 320px;
         aspect-ratio: 16 / 9;
         overflow: hidden;
-        background: #071024;
+        background: #080808;
       }
 
       .video-area img,
@@ -265,7 +238,7 @@
         transform: translate(-50%, -50%);
         border: 1px solid rgba(255, 255, 255, 0.8);
         border-radius: 50%;
-        background: rgba(5, 9, 18, 0.72);
+        background: rgba(0, 0, 0, 0.72);
         color: #fff;
         cursor: pointer;
         font-size: 1.5rem;
@@ -298,7 +271,7 @@
       }
 
       .video-consent a {
-        color: #d7e8ff;
+        color: rgb(122, 211, 91);
       }
 
       .video-consent button {
@@ -376,7 +349,7 @@
         padding: 32px clamp(22px, 4vw, 44px);
         border: 1px solid var(--line);
         border-radius: 18px;
-        background: linear-gradient(110deg, rgba(21, 54, 75, 0.65), rgba(13, 20, 38, 0.82));
+        background: #0b0b0b;
       }
 
       .contact-strip h2 {
@@ -394,12 +367,6 @@
         .hero {
           min-height: min(760px, 92svh);
           padding: 140px 24px 72px;
-          background-image: url("show-background-mobile.webp");
-          background-position: center 58%;
-        }
-
-        .hero::before {
-          background: linear-gradient(0deg, #050912 0%, rgba(4, 8, 17, 0.36) 100%);
         }
 
         .show-list {
@@ -431,15 +398,10 @@
       }
 
       @media (max-width: 480px) {
-        .site-header {
-          padding: 16px 18px;
-        }
-
         .hero {
           min-height: 720px;
           min-height: 92svh;
           padding: 128px 20px 56px;
-          background-position: 54% center;
         }
 
         .hero-actions {
@@ -464,8 +426,11 @@
     </style>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="index.html">Team Synchronica</a>
+    <header class="page-header">
+      <a class="back-to-home" href="index.html" aria-label="Zurück zur Startseite">←</a>
+      <a class="page-logo" href="index.html" aria-label="Team Synchronica – Startseite">
+        <img src="LOGO_Original_colours.png" alt="Team Synchronica" />
+      </a>
       <details class="menu">
         <summary aria-label="Menü öffnen"><span></span></summary>
         <nav aria-label="Hauptmenü">
