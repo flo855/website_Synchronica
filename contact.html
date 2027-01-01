@@ -418,15 +418,29 @@
         try {
           var formData = new FormData(contactForm);
           formData.delete("_next");
+          var payload = Object.fromEntries(formData.entries());
 
           var response = await fetch("https://formsubmit.co/ajax/info@synchronica-shows.com", {
             method: "POST",
-            headers: { Accept: "application/json" },
-            body: formData,
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
           });
-          var result = await response.json();
+          var responseText = await response.text();
+          var result;
 
-          if (!response.ok || (result.success !== "true" && result.success !== true)) {
+          try {
+            result = JSON.parse(responseText);
+          } catch {
+            throw new Error("Der Formularservice hat eine ungültige Antwort zurückgegeben.");
+          }
+
+          if (
+            !response.ok ||
+            (result.success !== "true" && result.success !== true && result.success !== 1)
+          ) {
             throw new Error(result.message || "Der Formularservice hat den Versand nicht bestätigt.");
           }
 
@@ -437,9 +451,13 @@
           );
         } catch (error) {
           console.error("Kontaktformular konnte nicht gesendet werden.", error);
+          var errorMessage =
+            error instanceof Error ? error.message : "Unbekannter Fehler.";
           showFormStatus(
             "error",
-            "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@synchronica-shows.com."
+            "Ihre Nachricht konnte gerade nicht gesendet werden. " +
+              errorMessage +
+              " Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@synchronica-shows.com."
           );
         } finally {
           submitButton.disabled = false;
