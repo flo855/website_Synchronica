@@ -154,12 +154,6 @@
         color: #e9ffe2;
       }
 
-      .form-status[data-state="error"] {
-        border: 1px solid rgba(255, 123, 123, 0.45);
-        background: rgba(255, 123, 123, 0.1);
-        color: #ffe4e4;
-      }
-
       form {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -241,11 +235,6 @@
       .submit-button:focus-visible {
         transform: translateY(-2px);
         background: #fff;
-      }
-
-      .submit-button:disabled {
-        cursor: wait;
-        opacity: 0.7;
       }
 
       .privacy-note {
@@ -338,7 +327,11 @@
         >
           <input type="hidden" name="_subject" value="Kontaktanfrage über synchronica-shows.com" />
           <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value="https://synchronica-shows.com/contact.html?sent=true" />
+          <input
+            type="hidden"
+            name="_next"
+            value="https://flo855.github.io/website_Synchronica/contact.html?sent=true"
+          />
           <input class="form-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label for="salutation">
             Anrede
@@ -392,77 +385,14 @@
     </main>
 
     <script>
-      var contactForm = document.getElementById("contact-form");
       var formStatus = document.getElementById("form-status");
-      var submitButton = contactForm.querySelector('button[type="submit"]');
-
-      function showFormStatus(state, message) {
-        formStatus.dataset.state = state;
-        formStatus.textContent = message;
-        formStatus.hidden = false;
-        formStatus.setAttribute("role", state === "error" ? "alert" : "status");
-      }
 
       if (new URLSearchParams(window.location.search).get("sent") === "true") {
-        showFormStatus(
-          "success",
-          "Nachricht gesendet! Vielen Dank für Ihre Anfrage. Wir melden uns so bald wie möglich."
-        );
+        formStatus.dataset.state = "success";
+        formStatus.textContent =
+          "Nachricht gesendet! Vielen Dank für Ihre Anfrage. Wir melden uns so bald wie möglich.";
+        formStatus.hidden = false;
       }
-
-      contactForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        submitButton.disabled = true;
-        showFormStatus("pending", "Ihre Nachricht wird gesendet …");
-
-        try {
-          var formData = new FormData(contactForm);
-          formData.delete("_next");
-          var payload = Object.fromEntries(formData.entries());
-
-          var response = await fetch("https://formsubmit.co/ajax/info@synchronica-shows.com", {
-            method: "POST",
-            headers: {
-              Accept: "application/json",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(payload),
-          });
-          var responseText = await response.text();
-          var result;
-
-          try {
-            result = JSON.parse(responseText);
-          } catch {
-            throw new Error("Der Formularservice hat eine ungültige Antwort zurückgegeben.");
-          }
-
-          if (
-            !response.ok ||
-            (result.success !== "true" && result.success !== true && result.success !== 1)
-          ) {
-            throw new Error(result.message || "Der Formularservice hat den Versand nicht bestätigt.");
-          }
-
-          contactForm.reset();
-          showFormStatus(
-            "success",
-            "Nachricht gesendet! Vielen Dank für Ihre Anfrage. Wir melden uns so bald wie möglich."
-          );
-        } catch (error) {
-          console.error("Kontaktformular konnte nicht gesendet werden.", error);
-          var errorMessage =
-            error instanceof Error ? error.message : "Unbekannter Fehler.";
-          showFormStatus(
-            "error",
-            "Ihre Nachricht konnte gerade nicht gesendet werden. " +
-              errorMessage +
-              " Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@synchronica-shows.com."
-          );
-        } finally {
-          submitButton.disabled = false;
-        }
-      });
     </script>
 
     <footer class="site-footer">
